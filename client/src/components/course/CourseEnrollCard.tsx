@@ -65,7 +65,7 @@ const CourseEnrollCard = ({ course, isEnrolled, enrolling, onEnroll, onPreview }
 
                 <ul className="mt-4 space-y-2 text-xs text-secondary/80">
                     {DUMMY_FEATURES.map((text, idx) => (
-                        <li className="flex items-center gap-2">
+                        <li key={idx} className="flex items-center gap-2">
                             <CheckIcon className="w-3.5 h-3.5 text-primary" />
                             {text}
                         </li>

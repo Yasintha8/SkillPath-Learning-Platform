@@ -5,6 +5,7 @@ import type { CourseDetailData } from "../components/course/CourseEnrollCard"
 import { ArrowLeftIcon, BookOpenIcon, UserIcon } from "lucide-react"
 import CourseCurriculumList from "../components/course/CourseCurriculumList"
 import CourseEnrollCard from "../components/course/CourseEnrollCard"
+import CoursePreviewModal from "../components/course/CoursePreviewModal"
 
 const CourseDetails = () => {
 
@@ -20,7 +21,7 @@ const CourseDetails = () => {
 
   useEffect(() => {
     const fetchCourse = async () => {
-      setCourse(DUMMY_COURSES[0]);
+      setCourse(DUMMY_COURSES.filter((c) => c._id === id)[0]);
       setLoading(false)
     }
 
@@ -122,6 +123,9 @@ const CourseDetails = () => {
           </div>
         </div>
       </div>
+
+      {/*Video Preview Modal*/}
+      <CoursePreviewModal previewVideo={previewVideo} onClose={() => setPreviewVideo(null)} />
     </div>
   )
 }
