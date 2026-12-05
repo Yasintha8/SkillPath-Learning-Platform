@@ -1,4 +1,5 @@
-import { PlayIcon } from "lucide-react";
+import { CheckIcon, PlayIcon } from "lucide-react";
+import { DUMMY_FEATURES } from "../../assets/assets";
 
 export interface Lecture {
     _id: string;
@@ -53,10 +54,25 @@ const CourseEnrollCard = ({ course, isEnrolled, enrolling, onEnroll, onPreview }
                 )}
             </div>
 
-            <div>
+            <div className="p-6">
+                <div className="flex items-baseline justify-between">
+                    <span className="text-xl font-medium">{course.price === 0 ? "FREE" : `$${course.price}`}</span>
+                </div>
 
-            </div>
-        </div>
+                <button onClick={onEnroll} disabled={enrolling} className="btn-enroll">
+                    {enrolling ? "Processing..." : isEnrolled ? "Go to Classroom" : course.price === 0 ? "Enroll for Free" : "Enroll Now"}
+                </button>
+
+                <ul className="mt-4 space-y-2 text-xs text-secondary/80">
+                    {DUMMY_FEATURES.map((text, idx) => (
+                        <li className="flex items-center gap-2">
+                            <CheckIcon className="w-3.5 h-3.5 text-primary" />
+                            {text}
+                        </li>
+                    ))}
+                </ul>
+            </div >
+        </div >
     )
 }
 
