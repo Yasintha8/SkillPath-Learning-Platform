@@ -4,6 +4,7 @@ import { useEffect, useState } from "react"
 import type { CourseDetailData } from "../components/course/CourseEnrollCard"
 import { ArrowLeftIcon, BookOpenIcon, UserIcon } from "lucide-react"
 import CourseCurriculumList from "../components/course/CourseCurriculumList"
+import CourseEnrollCard from "../components/course/CourseEnrollCard"
 
 const CourseDetails = () => {
 
@@ -25,6 +26,24 @@ const CourseDetails = () => {
 
     if (id) fetchCourse()
   }, [id, user])
+
+  const handleEnroll = async () => {
+    if (!user) {
+      return;
+    }
+
+    if (isEnrolled) {
+      navigate(`/learn/${id}`);
+      return;
+    }
+
+    setEnrolling(true);
+    setTimeout(() => {
+      setIsEnrolled(true);
+      setEnrolling(false);
+      navigate(`/learn/${id}`);
+    }, 1000);
+  }
 
   if (loading) {
     return (
@@ -99,6 +118,7 @@ const CourseDetails = () => {
             </div>
 
             {/*Action Card*/}
+            <CourseEnrollCard course={course} isEnrolled={isEnrolled} enrolling={enrolling} onEnroll={handleEnroll} onPreview={setPreviewVideo} />
           </div>
         </div>
       </div>
