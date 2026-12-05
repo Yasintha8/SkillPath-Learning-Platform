@@ -11,7 +11,7 @@ const Courses = () => {
     const [searchParams, setSearchParams] = useSearchParams();
     const [courses, setCourses] = useState<CourseData[]>([]);
     const [allCourses, setAllCourses] = useState<CourseData[]>([]);
-    const [loading, setloading] = useState(true);
+    const [loading, setLoading] = useState(true);
     const [search, setSearch] = useState(searchParams.get("search") || "")
     const [category, setCategory] = useState<string>(searchParams.get("category") || "All")
 
@@ -29,14 +29,16 @@ const Courses = () => {
     }, [allCourses])
 
     useEffect(() => {
-        const fetchCourses = async () => {
-            setTimeout(() => {
-                setCourses(DUMMY_COURSES as any)
-                setloading(false)
-            }, 500)
-        }
-
-        fetchCourses()
+        setLoading(true);
+        const q = search.trim().toLowerCase();
+        const id = setTimeout(() => {
+            const filtered = (DUMMY_COURSES as any as CourseData[]).filter((c) =>
+                (category === "All" || c.category === category) &&
+                (!q || [c.title, c.instructorName, c.category].some((f) => f?.toLowerCase().includes(q))))
+            setCourses(filtered)
+            setLoading(false)
+        }, 500)
+        return () => clearTimeout(id)
     }, [search, category])
 
     const handleReset = () => {
@@ -56,9 +58,8 @@ const Courses = () => {
             {/*Filter, courses*/}
             <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
                 {/* Search */}
-                <div className="relative w-full max-w-md">
-                    <SearchIcon className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-secondary/45 pointer-events-none" />
-
+                <div className="relative flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between mb-5 max-w-md">
+                    <SearchIcon className="absolute left-3 top-2.5 size-4 text-secondary/45" />
                     <input
                         type="text"
                         value={search}
